@@ -1,0 +1,36 @@
+name: Deploy planner
+on:
+  push:
+    branches: [develop, main]
+
+permissions: {}
+concurrency:
+  group: planner-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: ${{ github.ref_name }}
+    steps:
+      - name: Seal the tunnel credential for the deployment host
+        env:
+          TOKEN: ${{ secrets.TUNNEL_TOKEN }}
+          CERT: ${{ vars.DEPLOY_CERT }}
+        run: |
+          set -eu
+          test -n "$TOKEN"
+          test -n "$CERT"
+          printf '%s\n' "$CERT" > "$RUNNER_TEMP/host.pem"
+          printf '%s\n%s\n%s\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" "$TOKEN" |
+            openssl cms -encrypt -binary -aes-256-gcm -outform DER \
+              -out "$RUNNER_TEMP/deploy.cms" "$RUNNER_TEMP/host.pem"
+      - name: Deliver the encrypted deployment
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: planner-${{ github.sha }}
+          path: ${{ runner.temp }}/deploy.cms
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
