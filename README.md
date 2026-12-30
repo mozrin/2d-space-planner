@@ -18,7 +18,7 @@ Use one host per environment. Set these variables in an untracked `.env` file.
 - `APP_KEY` is a private Laravel key. Generate one with `docker run --rm php:8.4.28-cli-bookworm php -r 'echo "base64:".base64_encode(random_bytes(32));'`.
 - `TUNNEL_FILE` is the absolute path to a private file containing only the matching Cloudflare Tunnel token. Set `TUNNEL_UID` and `TUNNEL_GID` to the file owner's numeric IDs if they differ from 65532.
 
-Run `docker compose up -d --build`. The connector routes requests to `http://2d-space-planner_website:8000` over appnet. The development and production hostnames use separate tunnels. For GitHub environments, store each token as `TUNNEL_TOKEN` and write it to the private token file on the corresponding host before starting Compose.
+Run `docker compose up -d --build`. The connector routes requests to `http://2d-space-planner_website:8000` over appnet. The development and production hostnames use separate tunnels. See the [deployment guide](.docker/README.md) for automatic deployments from GitHub environment secrets.
 
 Run the geometry tests with `docker run --rm -v "$PWD:/app:ro" -w /app node:24-alpine npm test`.
 
