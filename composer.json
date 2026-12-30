@@ -1,0 +1,12 @@
+{
+    "name": "mozrin/2d-space-planner",
+    "type": "project",
+    "require": {
+        "php": "~8.4.27",
+        "laravel/framework": "^12.0"
+    },
+    "config": {
+        "platform": {"php": "8.4.28"},
+        "sort-packages": true
+    }
+}

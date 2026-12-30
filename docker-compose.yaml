@@ -1,0 +1,31 @@
+name: 2d-space-planner
+services:
+  website:
+    container_name: 2d-space-planner_website
+    build:
+      context: .
+      dockerfile: .docker/website/website.Dockerfile
+    environment:
+      APP_URL: ${APP_URL:?Set the public HTTPS origin}
+      APP_KEY: ${APP_KEY:?Set the Laravel key}
+      APP_DEBUG: "false"
+      SESSION_DRIVER: cookie
+      SESSION_SECURE_COOKIE: "true"
+      CACHE_STORE: array
+      LOG_CHANNEL: stderr
+    restart: unless-stopped
+    networks: [appnet]
+  tunnel:
+    container_name: 2d-space-planner_tunnel
+    image: cloudflare/cloudflared:latest
+    user: "${TUNNEL_UID:-65532}:${TUNNEL_GID:-65532}"
+    command: ["tunnel", "--no-autoupdate", "run", "--token-file", "/run/secrets/tunnel"]
+    secrets: [tunnel]
+    restart: unless-stopped
+    depends_on: [website]
+    networks: [appnet]
+secrets:
+  tunnel:
+    file: ${TUNNEL_FILE:?Set the private token file path}
+networks:
+  appnet: {}
