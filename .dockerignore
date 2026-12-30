@@ -1,0 +1,15 @@
+**
+!composer.json
+!composer.lock
+!package.json
+!package-lock.json
+!vite.config.ts
+!resources/
+!resources/**
+!lang/
+!lang/**
+!public/index.php
+!bootstrap/app.php
+!routes/web.php
+!artisan
+!.docker/website/website.Dockerfile

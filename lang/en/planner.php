@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'title' => 'Room planner',
+    'sample' => 'Sample bedroom',
+    'hint' => 'Drag a piece or use the arrow keys.',
+    'undo' => 'Undo',
+    'redo' => 'Redo',
+    'reset' => 'Reset',
+    'export' => 'Export',
+    'furniture' => 'Furniture',
+    'oak' => 'Oak bench',
+    'blue' => 'Blue bench',
+    'position' => 'Position',
+    'clearances' => 'Clearances',
+    'walls' => 'Walls',
+    'swing' => 'Door swing',
+    'gap' => 'Between pieces',
+    'wall' => 'Keep 10 cm from the walls.',
+    'door' => 'Keep 10 cm clear of the door swing.',
+    'spacing' => 'Leave 30 cm between pieces.',
+    'accepted' => 'Placement accepted',
+    'unit' => 'cm',
+    'grid' => 'Grid',
+    'language' => 'Language',
+    'opening' => 'Door',
+    'plan' => 'Room plan',
+];
