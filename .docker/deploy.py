@@ -8,7 +8,6 @@ from pathlib import Path
 import subprocess
 import tempfile
 import time
-import urllib.request
 
 REPO = "mozrin/2d-space-planner"
 HOSTS = {
@@ -53,10 +52,10 @@ def verify(url: str) -> None:
     """Wait for the public route and the actual planner document."""
     for attempt in range(12):
         try:
-            with urllib.request.urlopen(url, timeout=5) as response:
-                if b'id="room"' in response.read():
-                    return
-        except OSError:
+            page = run("curl", "--fail", "--silent", "--show-error", "--max-time", "5", url)
+            if b'id="room"' in page:
+                return
+        except subprocess.CalledProcessError:
             pass
         time.sleep(5)
     raise RuntimeError("Planner did not respond at " + url)
@@ -92,7 +91,8 @@ def deploy(branch: str, source: Path) -> None:
             return
         run("git", "archive", "--format=tar", "-o", str(folder / "source.tar"),
             sha, cwd=source)
-        run("tar", "-xf", "source.tar", cwd=folder)
+        # Preserve Git's readable source modes inside the private staging directory.
+        run("tar", "--same-permissions", "-xf", "source.tar", cwd=folder)
         url = "https://" + HOSTS[branch]
         os.environ.update(APP_URL=url, TUNNEL_FILE=str(token_file),
                           TUNNEL_UID=str(os.getuid()), TUNNEL_GID=str(os.getgid()))
